@@ -282,6 +282,50 @@
       padding: 20px 56px;
     }
 
+    /* Button group */
+    .button-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .cta-button.secondary {
+      background: transparent;
+      border: 2px solid rgba(99, 102, 241, 0.5);
+      box-shadow: none;
+    }
+
+    .cta-button.secondary:hover {
+      background: rgba(99, 102, 241, 0.1);
+      border-color: rgba(99, 102, 241, 0.8);
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.2);
+    }
+
+    .cta-button.payment {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      box-shadow: 0 4px 30px rgba(245, 158, 11, 0.3);
+    }
+
+    .cta-button.payment:hover {
+      box-shadow: 0 8px 40px rgba(245, 158, 11, 0.5);
+    }
+
+    /* Curriculum detail link */
+    .schedule-card .detail-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: #a5b4fc;
+      font-size: 0.9rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .schedule-card .detail-link:hover {
+      color: #c084fc;
+    }
+
     /* Footer */
     footer {
       text-align: center;
@@ -307,7 +351,10 @@
     <div class="badge">3기 수강생 모집 중</div>
     <h1>노모어메뉴얼<br/>AI 실무 자동화 클래스</h1>
     <p>반복 업무에 지친 당신을 위한 AI 자동화 실전 과정.<br/>4회 수업으로 업무 시간을 절반으로 줄이세요.</p>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfm3IZo1yntJGECtRNxSqyBGmrXWvhez1YyugzZtFNJi0_LqA/viewform" class="cta-button" target="_blank" rel="noopener">3기 신청하기</a>
+    <div class="button-group">
+      <a href="#" class="cta-button payment" target="_blank" rel="noopener"><!-- TODO: 래피드 결제 링크 연결 -->수강료 결제하기</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfm3IZo1yntJGECtRNxSqyBGmrXWvhez1YyugzZtFNJi0_LqA/viewform" class="cta-button secondary" target="_blank" rel="noopener">사전 신청하기</a>
+    </div>
   </section>
 
   <!-- Problem -->
@@ -331,24 +378,28 @@
         <div class="date">4월 17일 (목)</div>
         <div class="time">21:00 ~ 23:00</div>
         <div class="topic">AI 도구 세팅 & 프롬프트 기초<br/>— 나만의 AI 업무 환경 만들기</div>
+        <a href="curriculum.html#week1" class="detail-link">상세 커리큘럼 보기 &rarr;</a>
       </div>
       <div class="schedule-card">
         <div class="week">2회차</div>
         <div class="date">4월 21일 (월)</div>
         <div class="time">21:00 ~ 23:00</div>
         <div class="topic">실무 자동화 워크플로우 설계<br/>— 반복 업무를 AI로 해결하기</div>
+        <a href="curriculum.html#week2" class="detail-link">상세 커리큘럼 보기 &rarr;</a>
       </div>
       <div class="schedule-card">
         <div class="week">3회차</div>
         <div class="date">4월 24일 (목)</div>
         <div class="time">21:00 ~ 23:00</div>
         <div class="topic">고급 프롬프트 엔지니어링<br/>— AI 결과물의 퀄리티 높이기</div>
+        <a href="curriculum.html#week3" class="detail-link">상세 커리큘럼 보기 &rarr;</a>
       </div>
       <div class="schedule-card">
         <div class="week">4회차</div>
         <div class="date">4월 28일 (월)</div>
         <div class="time">21:00 ~ 23:00</div>
         <div class="topic">나만의 AI 자동화 시스템 완성<br/>— 포트폴리오 & 실전 적용</div>
+        <a href="curriculum.html#week4" class="detail-link">상세 커리큘럼 보기 &rarr;</a>
       </div>
     </div>
   </section>
@@ -397,7 +448,10 @@
   <section class="cta-section">
     <h2>지금 3기에 합류하세요</h2>
     <p>소수 정원으로 운영됩니다. 마감 전에 신청하세요.</p>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfm3IZo1yntJGECtRNxSqyBGmrXWvhez1YyugzZtFNJi0_LqA/viewform" class="cta-button" target="_blank" rel="noopener">3기 신청하기</a>
+    <div class="button-group">
+      <a href="#" class="cta-button payment" target="_blank" rel="noopener" style="font-size:1.3rem;padding:20px 56px;"><!-- TODO: 래피드 결제 링크 연결 -->수강료 결제하기</a>
+      <a href="curriculum.html" class="cta-button secondary" style="font-size:1.3rem;padding:20px 56px;">커리큘럼 상세보기</a>
+    </div>
   </section>
 
   <footer>

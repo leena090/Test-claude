@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>노모어메뉴얼 3기 - 커리큘럼 상세</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #0a0a0a;
+      color: #f0f0f0;
+      line-height: 1.7;
+    }
+
+    .header {
+      padding: 40px 20px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover { color: #a5b4fc; }
+
+    .page-hero {
+      text-align: center;
+      padding: 60px 20px 80px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 60%),
+                  #0a0a0a;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 0%, #a5b4fc 50%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-hero p {
+      font-size: 1.1rem;
+      color: #9ca3af;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .week-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    .week-block {
+      margin-bottom: 60px;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 24px;
+      position: relative;
+    }
+
+    .week-block::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: 24px 24px 0 0;
+      background: linear-gradient(90deg, #6366f1, #c084fc);
+    }
+
+    .week-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .week-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 100px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .week-date {
+      color: #9ca3af;
+      font-size: 0.95rem;
+    }
+
+    .week-block h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .week-block .subtitle {
+      font-size: 1rem;
+      color: #9ca3af;
+      margin-bottom: 28px;
+    }
+
+    .topic-group {
+      margin-bottom: 24px;
+    }
+
+    .topic-group h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #c084fc;
+      margin-bottom: 12px;
+    }
+
+    .topic-group ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topic-group ul li {
+      padding: 10px 16px 10px 36px;
+      background: rgba(99, 102, 241, 0.04);
+      border-radius: 10px;
+      color: #d1d5db;
+      font-size: 0.95rem;
+      position: relative;
+    }
+
+    .topic-group ul li::before {
+      content: '\2022';
+      position: absolute;
+      left: 16px;
+      color: #6366f1;
+      font-weight: 900;
+    }
+
+    .outcome {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: rgba(34, 197, 94, 0.06);
+      border: 1px solid rgba(34, 197, 94, 0.15);
+      border-radius: 12px;
+    }
+
+    .outcome .label {
+      font-size: 0.85rem;
+      color: #4ade80;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .outcome .text {
+      color: #d1d5db;
+      font-size: 0.95rem;
+    }
+
+    /* Bottom CTA */
+    .bottom-cta {
+      text-align: center;
+      padding: 80px 20px 100px;
+      background: radial-gradient(ellipse at 50% 100%, rgba(99, 102, 241, 0.1) 0%, transparent 60%),
+                  #0a0a0a;
+    }
+
+    .bottom-cta h2 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .bottom-cta p {
+      color: #9ca3af;
+      margin-bottom: 32px;
+      font-size: 1.05rem;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 18px 48px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 30px rgba(99, 102, 241, 0.3);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 40px rgba(99, 102, 241, 0.5);
+    }
+
+    .cta-button.payment {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      box-shadow: 0 4px 30px rgba(245, 158, 11, 0.3);
+    }
+
+    .cta-button.payment:hover {
+      box-shadow: 0 8px 40px rgba(245, 158, 11, 0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #6b7280;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    @media (max-width: 640px) {
+      .week-block { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <a href="index.html" class="back-link">&larr; 메인으로 돌아가기</a>
+  </div>
+
+  <div class="page-hero">
+    <h1>3기 커리큘럼 상세</h1>
+    <p>4회 과정으로 AI 실무 자동화를 마스터합니다</p>
+  </div>
+
+  <div class="week-section">
+
+    <!-- 1회차 -->
+    <div class="week-block" id="week1">
+      <div class="week-header">
+        <span class="week-badge">1회차</span>
+        <span class="week-date">4월 17일 (목) 21:00 ~ 23:00</span>
+      </div>
+      <h2>AI 도구 세팅 & 프롬프트 기초</h2>
+      <p class="subtitle">나만의 AI 업무 환경 만들기</p>
+
+      <div class="topic-group">
+        <h3>학습 내용</h3>
+        <ul>
+          <li>AI 도구 전체 지형도 — ChatGPT, Claude, Gemini 비교 및 선택 기준</li>
+          <li>실무에 바로 쓸 수 있는 AI 도구 세팅 (계정, 확장 프로그램, 연동)</li>
+          <li>프롬프트의 구조 이해 — 역할, 맥락, 지시, 출력 형식</li>
+          <li>좋은 프롬프트 vs 나쁜 프롬프트 실습</li>
+          <li>나의 업무에 맞는 첫 번째 프롬프트 템플릿 만들기</li>
+        </ul>
+      </div>
+
+      <div class="outcome">
+        <div class="label">이 수업 후 할 수 있는 것</div>
+        <div class="text">AI 도구를 세팅하고, 나만의 프롬프트 템플릿으로 업무에 바로 활용할 수 있습니다.</div>
+      </div>
+    </div>
+
+    <!-- 2회차 -->
+    <div class="week-block" id="week2">
+      <div class="week-header">
+        <span class="week-badge">2회차</span>
+        <span class="week-date">4월 21일 (월) 21:00 ~ 23:00</span>
+      </div>
+      <h2>실무 자동화 워크플로우 설계</h2>
+      <p class="subtitle">반복 업무를 AI로 해결하기</p>
+
+      <div class="topic-group">
+        <h3>학습 내용</h3>
+        <ul>
+          <li>반복 업무 분석 — 자동화 대상 업무 찾기</li>
+          <li>AI + 노코드 도구 조합 전략 (Zapier, Make, Google Apps Script)</li>
+          <li>이메일, 보고서, 데이터 정리 자동화 실습</li>
+          <li>업무 자동화 워크플로우 설계 프레임워크</li>
+          <li>실제 업무 케이스로 자동화 플로우 만들기</li>
+        </ul>
+      </div>
+
+      <div class="outcome">
+        <div class="label">이 수업 후 할 수 있는 것</div>
+        <div class="text">나의 반복 업무를 분석하고, AI + 노코드 도구로 자동화 워크플로우를 직접 설계할 수 있습니다.</div>
+      </div>
+    </div>
+
+    <!-- 3회차 -->
+    <div class="week-block" id="week3">
+      <div class="week-header">
+        <span class="week-badge">3회차</span>
+        <span class="week-date">4월 24일 (목) 21:00 ~ 23:00</span>
+      </div>
+      <h2>고급 프롬프트 엔지니어링</h2>
+      <p class="subtitle">AI 결과물의 퀄리티 높이기</p>
+
+      <div class="topic-group">
+        <h3>학습 내용</h3>
+        <ul>
+          <li>Chain of Thought, Few-shot 등 고급 프롬프트 기법</li>
+          <li>AI에게 전문가 역할 부여하기 — 페르소나 설정 심화</li>
+          <li>긴 문서 요약, 분석, 리포트 생성 실습</li>
+          <li>프롬프트 체이닝 — 여러 단계를 연결하는 복합 작업</li>
+          <li>나만의 프롬프트 라이브러리 구축</li>
+        </ul>
+      </div>
+
+      <div class="outcome">
+        <div class="label">이 수업 후 할 수 있는 것</div>
+        <div class="text">고급 프롬프트 기법으로 전문가 수준의 AI 결과물을 만들어낼 수 있습니다.</div>
+      </div>
+    </div>
+
+    <!-- 4회차 -->
+    <div class="week-block" id="week4">
+      <div class="week-header">
+        <span class="week-badge">4회차</span>
+        <span class="week-date">4월 28일 (월) 21:00 ~ 23:00</span>
+      </div>
+      <h2>나만의 AI 자동화 시스템 완성</h2>
+      <p class="subtitle">포트폴리오 & 실전 적용</p>
+
+      <div class="topic-group">
+        <h3>학습 내용</h3>
+        <ul>
+          <li>4회차 동안 배운 내용 통합 — 나만의 AI 시스템 설계</li>
+          <li>실전 프로젝트: 업무 자동화 파이프라인 완성</li>
+          <li>AI 활용 포트폴리오 만들기</li>
+          <li>AI 트렌드 따라잡기 — 지속적 학습 전략</li>
+          <li>수료 후 활용 로드맵 & 커뮤니티 안내</li>
+        </ul>
+      </div>
+
+      <div class="outcome">
+        <div class="label">이 수업 후 할 수 있는 것</div>
+        <div class="text">나만의 AI 자동화 시스템을 완성하고, 지속적으로 발전시킬 수 있는 기반을 갖추게 됩니다.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom CTA -->
+  <div class="bottom-cta">
+    <h2>3기 모집 중</h2>
+    <p>4회 과정으로 AI 실무 자동화를 마스터하세요.</p>
+    <div class="button-group">
+      <a href="#" class="cta-button payment" target="_blank" rel="noopener"><!-- TODO: 래피드 결제 링크 연결 -->수강료 결제하기</a>
+      <a href="index.html" class="cta-button">메인으로 돌아가기</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 노모어메뉴얼. All rights reserved.
+  </footer>
+
+</body>
+</html>
