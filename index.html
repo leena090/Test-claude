@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>노모어메뉴얼 3기 모집</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #0a0a0a;
+      color: #f0f0f0;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+                  #0a0a0a;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 100px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #fff 0%, #a5b4fc 50%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      color: #9ca3af;
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 18px 48px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 16px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 30px rgba(99, 102, 241, 0.3);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 40px rgba(99, 102, 241, 0.5);
+    }
+
+    /* Section common */
+    section {
+      padding: 100px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 60px;
+      color: #fff;
+    }
+
+    .section-title span {
+      background: linear-gradient(135deg, #6366f1, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Problem */
+    .problem {
+      background: linear-gradient(180deg, #0a0a0a 0%, #111118 100%);
+    }
+
+    .problem-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .problem-list li {
+      padding: 24px 32px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      font-size: 1.1rem;
+      color: #d1d5db;
+      position: relative;
+      padding-left: 60px;
+    }
+
+    .problem-list li::before {
+      content: '😩';
+      position: absolute;
+      left: 24px;
+      top: 24px;
+      font-size: 1.3rem;
+    }
+
+    /* Curriculum */
+    .curriculum {
+      background: #111118;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .schedule-card {
+      background: rgba(99, 102, 241, 0.05);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      border-radius: 20px;
+      padding: 32px;
+      transition: all 0.3s ease;
+    }
+
+    .schedule-card:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .schedule-card .week {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 100px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .schedule-card .date {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .schedule-card .time {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      margin-bottom: 16px;
+    }
+
+    .schedule-card .topic {
+      font-size: 1rem;
+      color: #d1d5db;
+      line-height: 1.6;
+    }
+
+    /* Info */
+    .info {
+      background: linear-gradient(180deg, #111118 0%, #0a0a0a 100%);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .info-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .info-card .label {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .info-card .value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Target */
+    .target {
+      background: #0a0a0a;
+    }
+
+    .target-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .target-list li {
+      padding: 24px 28px;
+      background: rgba(34, 197, 94, 0.05);
+      border: 1px solid rgba(34, 197, 94, 0.15);
+      border-radius: 16px;
+      font-size: 1rem;
+      color: #d1d5db;
+      padding-left: 56px;
+      position: relative;
+    }
+
+    .target-list li::before {
+      content: '✅';
+      position: absolute;
+      left: 24px;
+      top: 24px;
+    }
+
+    /* CTA bottom */
+    .cta-section {
+      padding: 120px 20px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 100%, rgba(99, 102, 241, 0.12) 0%, transparent 60%),
+                  #0a0a0a;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    .cta-section p {
+      font-size: 1.1rem;
+      color: #9ca3af;
+      margin-bottom: 40px;
+    }
+
+    .cta-section .cta-button {
+      font-size: 1.3rem;
+      padding: 20px 56px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #6b7280;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .schedule-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      .target-list { grid-template-columns: 1fr; }
+      section { padding: 80px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">3기 수강생 모집 중</div>
+    <h1>노모어메뉴얼<br/>AI 실무 자동화 클래스</h1>
+    <p>반복 업무에 지친 당신을 위한 AI 자동화 실전 과정.<br/>4회 수업으로 업무 시간을 절반으로 줄이세요.</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfm3IZo1yntJGECtRNxSqyBGmrXWvhez1YyugzZtFNJi0_LqA/viewform" class="cta-button" target="_blank" rel="noopener">3기 신청하기</a>
+  </section>
+
+  <!-- Problem -->
+  <section class="problem">
+    <h2 class="section-title">이런 <span>고민</span> 하고 계신가요?</h2>
+    <ul class="problem-list">
+      <li>매일 반복되는 업무에 시간을 쏟고 있다</li>
+      <li>AI를 써보고 싶은데 어디서부터 시작할지 모르겠다</li>
+      <li>ChatGPT는 써봤지만 실무에 제대로 적용을 못 하고 있다</li>
+      <li>자동화를 하고 싶은데 코딩은 할 줄 모른다</li>
+      <li>혼자 공부하니까 금방 포기하게 된다</li>
+    </ul>
+  </section>
+
+  <!-- Curriculum -->
+  <section class="curriculum">
+    <h2 class="section-title"><span>4회</span> 커리큘럼</h2>
+    <div class="schedule-grid">
+      <div class="schedule-card">
+        <div class="week">1회차</div>
+        <div class="date">4월 17일 (목)</div>
+        <div class="time">21:00 ~ 23:00</div>
+        <div class="topic">AI 도구 세팅 & 프롬프트 기초<br/>— 나만의 AI 업무 환경 만들기</div>
+      </div>
+      <div class="schedule-card">
+        <div class="week">2회차</div>
+        <div class="date">4월 21일 (월)</div>
+        <div class="time">21:00 ~ 23:00</div>
+        <div class="topic">실무 자동화 워크플로우 설계<br/>— 반복 업무를 AI로 해결하기</div>
+      </div>
+      <div class="schedule-card">
+        <div class="week">3회차</div>
+        <div class="date">4월 24일 (목)</div>
+        <div class="time">21:00 ~ 23:00</div>
+        <div class="topic">고급 프롬프트 엔지니어링<br/>— AI 결과물의 퀄리티 높이기</div>
+      </div>
+      <div class="schedule-card">
+        <div class="week">4회차</div>
+        <div class="date">4월 28일 (월)</div>
+        <div class="time">21:00 ~ 23:00</div>
+        <div class="topic">나만의 AI 자동화 시스템 완성<br/>— 포트폴리오 & 실전 적용</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info -->
+  <section class="info">
+    <h2 class="section-title">수업 <span>안내</span></h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">📅</div>
+        <div class="label">일정</div>
+        <div class="value">4/17, 4/21, 4/24, 4/28</div>
+      </div>
+      <div class="info-card">
+        <div class="icon">🕘</div>
+        <div class="label">시간</div>
+        <div class="value">매회 21:00 ~ 23:00</div>
+      </div>
+      <div class="info-card">
+        <div class="icon">💻</div>
+        <div class="label">수업 방식</div>
+        <div class="value">온라인 LIVE</div>
+      </div>
+      <div class="info-card">
+        <div class="icon">🔢</div>
+        <div class="label">총 수업</div>
+        <div class="value">4회 과정</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Target -->
+  <section class="target">
+    <h2 class="section-title">이런 분께 <span>추천</span>합니다</h2>
+    <ul class="target-list">
+      <li>반복 업무를 자동화하고 싶은 직장인</li>
+      <li>AI를 실무에 바로 적용하고 싶은 분</li>
+      <li>코딩 없이 업무 효율을 높이고 싶은 분</li>
+      <li>AI 트렌드를 빠르게 따라잡고 싶은 분</li>
+      <li>부업 / 사이드 프로젝트에 AI를 활용하고 싶은 분</li>
+      <li>함께 배우며 동기부여 받고 싶은 분</li>
+    </ul>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>지금 3기에 합류하세요</h2>
+    <p>소수 정원으로 운영됩니다. 마감 전에 신청하세요.</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfm3IZo1yntJGECtRNxSqyBGmrXWvhez1YyugzZtFNJi0_LqA/viewform" class="cta-button" target="_blank" rel="noopener">3기 신청하기</a>
+  </section>
+
+  <footer>
+    &copy; 2026 노모어메뉴얼. All rights reserved.
+  </footer>
+
+</body>
+</html>
